@@ -1,7 +1,16 @@
 services:
+  # SERVICE 1 : La preuve mathématique TTD
+    - type: web
+    name: ttd-big-beginning
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+
+  # SERVICE 2 : Sentinel OS V10 - caméra réelle
     - type: web
     name: sentinel-os-v10
     env: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn sentinel:app --bind 0.0.0.0:$PORT
-    plan: free
