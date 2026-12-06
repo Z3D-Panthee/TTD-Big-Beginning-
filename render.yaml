@@ -1,7 +1,7 @@
 services:
     - type: web
-    name: ttd-big-beginning
+    name: sentinel-os-v10
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    startCommand: gunicorn sentinel:app --bind 0.0.0.0:$PORT
     plan: free
